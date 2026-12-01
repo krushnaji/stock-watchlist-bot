@@ -16,6 +16,7 @@ from src.results import (
 from src.headlines import headline_mentions_stock
 from src.screener import screener_md_link
 from src.state import (
+    already_seen,
     is_market_open,
     load_last_prices,
     load_seen_news,
@@ -211,7 +212,9 @@ def _check_news_alerts(
         return
 
     for item in items:
-        if item.link in seen:
+        if already_seen(seen, item.link, item.title):
+            if item.link not in seen:
+                mark_news_seen(seen, item.link, symbol, item.title)
             continue
 
         # Always record as seen so a flood cannot repeat next run

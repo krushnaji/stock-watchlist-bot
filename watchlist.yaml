@@ -11,6 +11,12 @@ sectors:
       - symbol: KRISHNADEF
         name: Krishna Defence and Allied
         query: "Krishna Defence KRISHNADEF"
+      - symbol: UNIMECH
+        name: Unimech Aerospace
+        query: "Unimech Aerospace UNIMECH"
+      - symbol: AEQUS
+        name: Aequs Limited
+        query: "Aequs AEQUS aerospace"
 
   - name: Electronics / EMS
     stocks:
@@ -20,6 +26,18 @@ sectors:
       - symbol: NETWEB
         name: Netweb Technologies
         query: "Netweb Technologies NETWEB"
+      - symbol: SYRMA
+        name: Syrma SGS Technology
+        query: "Syrma SGS SYRMA"
+      - symbol: TDPOWERSYS
+        name: TD Power Systems
+        query: "TD Power Systems TDPOWERSYS"
+
+  - name: Energy
+    stocks:
+      - symbol: WEBELSOLAR
+        name: Websol Energy System
+        query: "Websol Energy WEBELSOLAR"
 
   - name: IT / Software / AI
     stocks:
@@ -29,6 +47,21 @@ sectors:
       - symbol: FRACTAL
         name: Fractal Analytics
         query: "Fractal Analytics FRACTAL"
+      - symbol: COFORGE
+        name: Coforge
+        query: "Coforge COFORGE"
+
+  - name: EV
+    stocks:
+      - symbol: ATHERENERG
+        name: Ather Energy
+        query: "Ather Energy ATHERENERG"
+
+  - name: Pharma
+    stocks:
+      - symbol: SAILIFE
+        name: Sai Life Sciences
+        query: "Sai Life Sciences SAILIFE"
 
   - name: Telecom
     stocks:
@@ -44,6 +77,9 @@ sectors:
       - symbol: MEESHO
         name: Meesho
         query: "Meesho MEESHO stock"
+      - symbol: URBANCO
+        name: Urban Company
+        query: "Urban Company URBANCO"
       - symbol: RAYMONDREL
         name: Raymond Realty
         query: "Raymond Realty RAYMONDREL"

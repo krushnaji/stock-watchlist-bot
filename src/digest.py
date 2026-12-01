@@ -3,14 +3,16 @@
 from __future__ import annotations
 
 import logging
-from datetime import date, datetime
+from datetime import datetime
 from zoneinfo import ZoneInfo
 
 from src.config import AppConfig
 from src.earnings import fetch_all_earnings_hints, format_hint_line
+from src.headlines import title_fingerprint
 from src.news import NewsItem, fetch_all_news
 from src.prices import PriceSnapshot, fetch_prices
 from src.screener import screener_md_link
+from src.state import already_seen, load_seen_news
 from src.telegram import escape_md
 
 logger = logging.getLogger(__name__)
@@ -50,11 +52,25 @@ def _flag_line(snap: PriceSnapshot, cfg: AppConfig) -> str:
     return " · ".join(flags)
 
 
-def _headline_links(items: list[NewsItem], limit: int) -> list[str]:
+def _headline_links(
+    items: list[NewsItem],
+    limit: int,
+    seen: dict,
+    used_fps: set[str],
+) -> list[str]:
+    """Up to `limit` headlines not already sent and not repeated in this digest."""
     lines: list[str] = []
-    for item in items[:limit]:
+    for item in items:
+        if len(lines) >= limit:
+            break
+        if already_seen(seen, item.link, item.title):
+            continue
+        fp = title_fingerprint(item.title)
+        if fp and fp in used_fps:
+            continue
+        if fp:
+            used_fps.add(fp)
         title = escape_md(item.title)
-        # Markdown legacy link: [text](url) — escape title only; URL left raw
         lines.append(f"  • [{title}]({item.link})")
     return lines
 
@@ -67,6 +83,8 @@ def build_digest(cfg: AppConfig) -> list[str]:
     prices = fetch_prices(cfg)
     news_map = fetch_all_news(cfg)
     earnings_map = fetch_all_earnings_hints(cfg)
+    seen = load_seen_news()
+    used_fps: set[str] = set()
 
     tz = ZoneInfo(cfg.market_tz)
     now_str = datetime.now(tz).strftime("%Y-%m-%d %H:%M %Z")
@@ -139,19 +157,6 @@ def build_digest(cfg: AppConfig) -> list[str]:
         lines.append("  _n/a_")
     lines.append("")
 
-    # --- Upcoming results (only stocks with a free-source hint) ---
-    if earnings_map:
-        upcoming = sorted(
-            earnings_map.values(),
-            key=lambda h: h.event_date or date.max,
-        )
-        lines.append("*📅 Results calendar (est., from free news)*")
-        for h in upcoming:
-            lines.append(
-                f"  • `{escape_md(h.symbol)}` {escape_md(h.label)}"
-            )
-        lines.append("")
-
     # --- Per sector ---
     for sector_name, sector_stocks in cfg.sectors.items():
         lines.append(f"*{escape_md(sector_name)}*")
@@ -173,10 +178,16 @@ def build_digest(cfg: AppConfig) -> list[str]:
 
             hint = earnings_map.get(st.symbol)
             if hint:
-                lines.append(format_hint_line(hint))
+                hint_fp = title_fingerprint(hint.headline)
+                if not already_seen(seen, hint.link, hint.headline) and hint_fp not in used_fps:
+                    if hint_fp:
+                        used_fps.add(hint_fp)
+                    lines.append(format_hint_line(hint))
 
             headlines = news_map.get(st.symbol) or []
-            for hl in _headline_links(headlines, cfg.max_headlines_per_stock):
+            for hl in _headline_links(
+                headlines, cfg.max_headlines_per_stock, seen, used_fps
+            ):
                 lines.append(hl)
         lines.append("")
 
