@@ -17,6 +17,15 @@ sectors:
       - symbol: AEQUS
         name: Aequs Limited
         query: "Aequs AEQUS aerospace"
+      - symbol: IDEAFORGE
+        name: ideaForge Technology
+        query: "ideaForge IDEAFORGE"
+      - symbol: APOLLO
+        name: Apollo Micro Systems
+        query: "Apollo Micro Systems APOLLO"
+      - symbol: TONBO
+        name: Tonbo Imaging
+        query: "Tonbo Imaging TONBO"
 
   - name: Electronics / EMS
     stocks:
@@ -32,6 +41,12 @@ sectors:
       - symbol: TDPOWERSYS
         name: TD Power Systems
         query: "TD Power Systems TDPOWERSYS"
+      - symbol: SONACOMS
+        name: Sona BLW Precision Forgings
+        query: "Sona Comstar SONACOMS"
+      - symbol: ORIENTCABL
+        name: Orient Cables
+        query: "Orient Cables ORIENTCABL"
 
   - name: Energy
     stocks:
@@ -50,6 +65,12 @@ sectors:
       - symbol: COFORGE
         name: Coforge
         query: "Coforge COFORGE"
+      - symbol: TCS
+        name: Tata Consultancy Services
+        query: "TCS Tata Consultancy"
+      - symbol: E2E
+        name: E2E Networks
+        query: "E2E Networks cloud"
 
   - name: EV
     stocks:
@@ -62,6 +83,9 @@ sectors:
       - symbol: SAILIFE
         name: Sai Life Sciences
         query: "Sai Life Sciences SAILIFE"
+      - symbol: SMT
+        name: Sahajanand Medical Technologies
+        query: "Sahajanand Medical SMT"
 
   - name: Telecom
     stocks:
@@ -71,6 +95,12 @@ sectors:
       - symbol: BHARTIARTL
         name: Bharti Airtel
         query: "\"Bharti Airtel\" OR BHARTIARTL stock"
+      - symbol: JPL
+        name: Jio Platforms
+        query: "Jio Platforms JPL"
+      - symbol: STLTECH
+        name: Sterlite Technologies
+        query: "Sterlite Technologies STLTECH"
 
   - name: Consumer / Retail
     stocks:
@@ -86,3 +116,33 @@ sectors:
       - symbol: VINCOFE
         name: Vintage Coffee and Beverages
         query: "Vintage Coffee VINCOFE"
+      - symbol: LENSKART
+        name: Lenskart Solutions
+        query: "Lenskart LENSKART"
+      - symbol: MILKYMIST
+        name: Milky Mist Dairy
+        query: "Milky Mist MILKYMIST"
+      - symbol: IGIL
+        name: International Gemological Institute
+        query: "International Gemological Institute IGIL"
+
+  - name: Logistics
+    stocks:
+      - symbol: SHIPROCKET
+        name: Shiprocket
+        query: "Shiprocket SHIPROCKET"
+      - symbol: DELHIVERY
+        name: Delhivery
+        query: "Delhivery DELHIVERY"
+      - symbol: LEAPIND
+        name: LEAP India
+        query: "LEAP India LEAPIND"
+
+  - name: Industrials
+    stocks:
+      - symbol: APOLLOPIPE
+        name: Apollo Pipes
+        query: "Apollo Pipes APOLLOPIPE"
+      - symbol: BLSPOLY
+        name: BLS Polymers
+        query: "BLS Polymers BLSPOLY"
