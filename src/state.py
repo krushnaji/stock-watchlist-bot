@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from src.config import ROOT
+from src.headlines import title_fingerprint
 
 logger = logging.getLogger(__name__)
 
@@ -118,8 +119,25 @@ def mark_news_seen(
     seen[link] = {
         "symbol": symbol,
         "title": title,
+        "fp": title_fingerprint(title),
         "seen_at": datetime.now(timezone.utc).isoformat(),
     }
+
+
+def already_seen(seen: dict[str, Any], link: str, title: str) -> bool:
+    """True if this link or the same headline (any outlet) was already recorded."""
+    if link and link in seen:
+        return True
+    fp = title_fingerprint(title)
+    if not fp:
+        return False
+    for meta in seen.values():
+        if not isinstance(meta, dict):
+            continue
+        stored = meta.get("fp") or title_fingerprint(str(meta.get("title") or ""))
+        if stored and stored == fp:
+            return True
+    return False
 
 
 def today_in_tz(tz_name: str) -> str:

@@ -78,6 +78,23 @@ def headline_mentions_stock(title: str, symbol: str, name: str) -> bool:
     return False
 
 
+def title_fingerprint(title: str) -> str:
+    """
+    Stable key for the same story across outlets.
+    Drops a trailing " - Publisher" and punctuation so MSN vs Moneycontrol match.
+    """
+    if not title:
+        return ""
+    text = title.strip()
+    if " - " in text:
+        head, tail = text.rsplit(" - ", 1)
+        if head.strip() and len(tail.strip()) <= 40:
+            text = head
+    text = text.lower()
+    text = re.sub(r"[^a-z0-9\s]", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
 def is_irrelevant_headline(title: str) -> bool:
     """Drop sports / entertainment noise that Google News often mixes in."""
     if not title:
