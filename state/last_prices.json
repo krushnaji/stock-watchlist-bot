@@ -33,11 +33,12 @@
     "last_alert_date": "2026-12-22",
     "near_high_alerted": false,
     "near_low_alerted": false,
+    "price_alerted_pct": -5.786485184418257,
     "volume_alerted": false
   },
   "COFORGE": {
     "last_alert_date": "2026-12-22",
-    "near_high_alerted": false,
+    "near_high_alerted": true,
     "near_low_alerted": false,
     "volume_alerted": false
   },
@@ -57,6 +58,7 @@
     "last_alert_date": "2026-12-22",
     "near_high_alerted": false,
     "near_low_alerted": false,
+    "price_alerted_pct": -4.28869541489211,
     "volume_alerted": false
   },
   "FRACTAL": {
@@ -92,13 +94,14 @@
   "JPL": {
     "last_alert_date": "2026-12-22",
     "near_high_alerted": false,
-    "near_low_alerted": false,
+    "near_low_alerted": true,
     "volume_alerted": false
   },
   "KRISHNADEF": {
     "last_alert_date": "2026-12-22",
-    "near_high_alerted": false,
+    "near_high_alerted": true,
     "near_low_alerted": false,
+    "price_alerted_pct": 5.098507344328057,
     "volume_alerted": false
   },
   "LEAPIND": {
@@ -133,13 +136,13 @@
   },
   "ORIENTCABL": {
     "last_alert_date": "2026-12-22",
-    "near_high_alerted": false,
-    "near_low_alerted": false,
+    "near_high_alerted": true,
+    "near_low_alerted": true,
     "volume_alerted": false
   },
   "PARAS": {
     "last_alert_date": "2026-12-22",
-    "near_high_alerted": false,
+    "near_high_alerted": true,
     "near_low_alerted": false,
     "volume_alerted": false
   },
@@ -153,11 +156,12 @@
     "last_alert_date": "2026-12-22",
     "near_high_alerted": false,
     "near_low_alerted": false,
+    "price_alerted_pct": -5.590474607051962,
     "volume_alerted": false
   },
   "SAILIFE": {
     "last_alert_date": "2026-12-22",
-    "near_high_alerted": false,
+    "near_high_alerted": true,
     "near_low_alerted": false,
     "volume_alerted": false
   },
@@ -169,8 +173,8 @@
   },
   "SMT": {
     "last_alert_date": "2026-12-22",
-    "near_high_alerted": false,
-    "near_low_alerted": false,
+    "near_high_alerted": true,
+    "near_low_alerted": true,
     "volume_alerted": false
   },
   "SONACOMS": {
@@ -205,13 +209,13 @@
   },
   "TONBO": {
     "last_alert_date": "2026-12-22",
-    "near_high_alerted": false,
-    "near_low_alerted": false,
+    "near_high_alerted": true,
+    "near_low_alerted": true,
     "volume_alerted": false
   },
   "UNIMECH": {
     "last_alert_date": "2026-12-22",
-    "near_high_alerted": false,
+    "near_high_alerted": true,
     "near_low_alerted": false,
     "volume_alerted": false
   },
@@ -225,7 +229,7 @@
     "last_alert_date": "2026-12-22",
     "near_high_alerted": false,
     "near_low_alerted": false,
-    "volume_alerted": false
+    "volume_alerted": true
   },
   "WEBELSOLAR": {
     "last_alert_date": "2026-12-22",
